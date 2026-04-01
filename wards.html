@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOJI-KAN Hospital | Ward Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f7fc;
+            color: #1e2a3e;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+
+        .logo i {
+            background: none;
+            color: #2c6e9e;
+            margin-right: 6px;
+        }
+
+        .nav-center {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 2rem;
+        }
+
+        .search-bar {
+            background: #f1f5f9;
+            border-radius: 40px;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .search-bar i {
+            color: #5a6e85;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-icon {
+            width: 42px;
+            height: 42px;
+            background: #f0f4fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-icon:hover {
+            background: #e2e8f0;
+        }
+
+        /* Profile menu */
+        .profile-menu {
+            position: absolute;
+            top: 75px;
+            right: 2rem;
+            background: white;
+            width: 280px;
+            border-radius: 20px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            padding: 1rem;
+            display: none;
+            z-index: 200;
+        }
+
+        .profile-menu.show {
+            display: block;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .profile-header i {
+            font-size: 2.5rem;
+            color: #2c6e9e;
+        }
+
+        .profile-name {
+            font-weight: 700;
+        }
+
+        .profile-email {
+            font-size: 0.75rem;
+            color: #5f7f9e;
+        }
+
+        .profile-menu-items a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 8px;
+            color: #1e2a3e;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+
+        .profile-menu-items a:hover {
+            background: #f0f6fe;
+        }
+
+        .divider {
+            height: 1px;
+            background: #edf2f7;
+            margin: 8px 0;
+        }
+
+        /* Main Tabs */
+        .main-tabs {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 2rem;
+        }
+
+        .tabs-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+        }
+
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 1rem 0;
+            font-weight: 500;
+            color: #5a6e85;
+            text-decoration: none;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            color: #1e5b9e;
+            border-bottom-color: #1e5b9e;
+        }
+
+        .tab:hover:not(.active) {
+            color: #2c3e66;
+            border-bottom-color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #2c3e50;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Ward Grid */
+        .ward-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .ward-card {
+            background: white;
+            border-radius: 25px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ward-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .ward-card.newborn { border-top: 5px solid #3498db; }
+        .ward-card.middle { border-top: 5px solid #27ae60; }
+        .ward-card.old { border-top: 5px solid #e74c3c; }
+        
+        .ward-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .ward-header h2 {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .ward-header i {
+            font-size: 1.5rem;
+        }
+        
+        .ward-card.newborn i { color: #3498db; }
+        .ward-card.middle i { color: #27ae60; }
+        .ward-card.old i { color: #e74c3c; }
+        
+        .room-badge {
+            background: #f0f0f0;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+        
+        .bed-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 20px;
+        }
+        
+        .bed-stat {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .bed-stat .number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .bed-stat .label {
+            font-size: 0.75rem;
+            color: #666;
+        }
+        
+        .bed-stat.total .number { color: #2c3e50; }
+        .bed-stat.available .number { color: #27ae60; }
+        .bed-stat.occupied .number { color: #e74c3c; }
+        
+        .progress-bar {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #27ae60);
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+        
+        .patient-list {
+            margin-top: 1rem;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        
+        .patient-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .patient-item:hover {
+            background: #f8f9fa;
+            transform: translateX(5px);
+        }
+        
+        .patient-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .patient-info {
+            flex: 1;
+        }
+        
+        .patient-info h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .patient-info p {
+            font-size: 0.7rem;
+            color: #666;
+        }
+        
+        .room-number {
+            background: #f0f0f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .bed-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .bed-action-btn {
+            flex: 1;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+        }
+        
+        .bed-action-btn.admit {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .bed-action-btn.admit:hover:not(:disabled) {
+            background: #2ecc71;
+            transform: translateY(-2px);
+        }
+        
+        .bed-action-btn.discharge {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .bed-action-btn.discharge:hover:not(:disabled) {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .bed-action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .ward-summary {
+            background: white;
+            border-radius: 25px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+        
+        .summary-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 20px;
+        }
+        
+        .summary-item .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .summary-item .label {
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 1.5rem;
+            color: #666;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+        }
+
+        .modal-header h2 {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #2c3e50;
+            font-size: 0.85rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            padding: 2rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            padding: 1.5rem 2rem;
+            border-top: 2px solid #f0f0f0;
+            background: #fafafa;
+        }
+
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-section h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .detail-item {
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        
+        .detail-label {
+            display: block;
+            font-size: 0.7rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+        
+        .detail-value {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #1e293b;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 40px;
+            z-index: 1000;
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            .tabs-container {
+                gap: 1rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+            .ward-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="nav-container">
+        <div class="logo" onclick="navigateTo('home.html')">
+            <i class="fas fa-hospital-alt"></i> TOJI-KAN
+        </div>
+        <div class="nav-center">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="wardSearch" placeholder="Search patients..." onkeyup="searchWardPatients()">
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="nav-icon profile-icon" onclick="toggleProfileMenu()">
+                <i class="far fa-user-circle"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="profile-menu" id="profileMenu">
+        <div class="profile-header">
+            <i class="fas fa-user-md"></i>
+            <div>
+                <div class="profile-name" id="profileName">Loading...</div>
+                <div class="profile-email" id="profileEmail">Loading...</div>
+            </div>
+        </div>
+        <div class="profile-menu-items">
+            <a onclick="showToast('Profile section coming soon')"><i class="fas fa-user"></i> My Profile</a>
+            <div class="divider"></div>
+            <a onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+</div>
+
+<div class="main-tabs">
+    <div class="tabs-container">
+        <div class="tab" onclick="navigateTo('home.html')"><i class="fas fa-chart-pie"></i> Dashboard</div>
+        <div class="tab" onclick="navigateTo('patients.html')"><i class="fas fa-users"></i> Patients</div>
+        <div class="tab" onclick="navigateTo('staff.html')"><i class="fas fa-user-md"></i> Staff</div>
+        <div class="tab active" onclick="navigateTo('wards.html')"><i class="fas fa-procedures"></i> Wards</div>
+        <div class="tab" onclick="navigateTo('appointments.html')"><i class="fas fa-calendar-check"></i> Appointments</div>
+        <div class="tab" onclick="navigateTo('billing.html')"><i class="fas fa-file-invoice-dollar"></i> Billing</div>
+    </div>
+</div>
+
+<main class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-procedures"></i> Ward Management</h1>
+        <button class="btn-primary" onclick="showAdmitPatientModal()">
+            <i class="fas fa-user-plus"></i> Admit Patient
+        </button>
+    </div>
+
+    <div class="ward-summary" id="wardSummary">
+        <div class="summary-item"><div class="value" id="totalBeds">0</div><div class="label">Total Beds</div></div>
+        <div class="summary-item"><div class="value" id="availableBeds">0</div><div class="label">Available Beds</div></div>
+        <div class="summary-item"><div class="value" id="occupiedBeds">0</div><div class="label">Occupied Beds</div></div>
+        <div class="summary-item"><div class="value" id="occupancyRate">0%</div><div class="label">Occupancy Rate</div></div>
+    </div>
+
+    <div class="ward-grid" id="wardGrid"></div>
+</main>
+
+<!-- Admit Patient Modal -->
+<div class="modal" id="admitModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-user-plus"></i> Admit Patient</h2>
+            <button class="close-btn" onclick="closeAdmitModal()">&times;</button>
+        </div>
+        <form id="admitForm" onsubmit="admitPatient(event)">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Select Patient *</label>
+                    <select id="admitPatientId" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Select Ward *</label>
+                    <select id="admitWard" required onchange="updateAvailableRooms()">
+                        <option value="">-- Choose ward --</option>
+                        <option value="newborn">New Born Ward</option>
+                        <option value="middle">Middle Age Ward</option>
+                        <option value="old">Old Age Ward</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Room Number *</label>
+                    <select id="admitRoom" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Admission Date</label>
+                    <input type="date" id="admitDate">
+                </div>
+                <div class="form-group full-width">
+                    <label>Diagnosis / Reason</label>
+                    <textarea id="admitDiagnosis" rows="2" placeholder="Enter diagnosis"></textarea>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeAdmitModal()">Cancel</button>
+                <button type="submit" class="btn-primary">Admit Patient</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Discharge Patient Modal -->
+<div class="modal" id="dischargeModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-user-check"></i> Discharge Patient</h2>
+            <button class="close-btn" onclick="closeDischargeModal()">&times;</button>
+        </div>
+        <div id="dischargeDetails" style="padding: 1rem 2rem 0;"></div>
+        <form id="dischargeForm" onsubmit="dischargePatient(event)" style="padding: 0 2rem 2rem;">
+            <input type="hidden" id="dischargePatientId">
+            <input type="hidden" id="dischargeWardId">
+            <input type="hidden" id="dischargeRoom">
+            <div class="form-group">
+                <label>Discharge Date</label>
+                <input type="date" id="dischargeDate">
+            </div>
+            <div class="form-group">
+                <label>Discharge Notes</label>
+                <textarea id="dischargeNotes" rows="3" placeholder="Enter discharge summary"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeDischargeModal()">Cancel</button>
+                <button type="submit" class="btn-primary" style="background: #e74c3c;">Confirm Discharge</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- View Patient Modal -->
+<div class="modal" id="viewPatientModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-user-md"></i> Patient Details</h2>
+            <button class="close-btn" onclick="closeViewPatientModal()">&times;</button>
+        </div>
+        <div id="wardPatientDetails" style="padding: 2rem;"></div>
+        <div class="form-actions">
+            <button class="btn-secondary" onclick="closeViewPatientModal()">Close</button>
+            <button class="btn-primary" style="background: #e74c3c;" id="dischargeFromViewBtn">Discharge Patient</button>
+        </div>
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-msg"></div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+    import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, where, orderBy } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCCkkqW21TMAy4NSA217k_fovsdavkF06s",
+    authDomain: "tojikan-hospital.firebaseapp.com",
+    projectId: "tojikan-hospital",
+    storageBucket: "tojikan-hospital.firebasestorage.app",
+    messagingSenderId: "1065678945107",
+    appId: "1:1065678945107:web:cd95704090e3306b5ebfa6",
+    measurementId: "G-MJ1SSXKFWQ"
+  };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let wards = [];
+    let patients = [];
+    let admissions = [];
+    let currentPatient = null;
+
+    function showToast(msg) {
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = msg;
+        toast.style.opacity = "1";
+        setTimeout(() => toast.style.opacity = "0", 2500);
+    }
+    window.showToast = showToast;
+
+    window.navigateTo = function(page) {
+        window.location.href = page;
+    };
+
+    async function loadData() {
+        const patientsSnap = await getDocs(collection(db, "patients"));
+        patients = patientsSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        
+        const admissionsSnap = await getDocs(query(collection(db, "admissions"), where("status", "==", "active")));
+        admissions = admissionsSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        
+        const wardsSnap = await getDocs(collection(db, "wards"));
+        if (wardsSnap.empty) {
+            wards = [
+                { id: "newborn", name: "New Born", icon: "fa-baby", totalBeds: 10, rooms: this.generateRooms(10, 100) },
+                { id: "middle", name: "Middle Age", icon: "fa-user", totalBeds: 15, rooms: this.generateRooms(15, 200) },
+                { id: "old", name: "Old Age", icon: "fa-user-plus", totalBeds: 12, rooms: this.generateRooms(12, 300) }
+            ];
+            for (const ward of wards) {
+                await addDoc(collection(db, "wards"), ward);
+            }
+        } else {
+            wards = wardsSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        }
+        
+        updateWardOccupancy();
+        renderWards();
+        updateStats();
+        loadPatientSelect();
+    }
+
+    function generateRooms(count, start) {
+        const rooms = [];
+        for (let i = 1; i <= count; i++) {
+            rooms.push(String(start + i));
+        }
+        return rooms;
+    }
+
+    function updateWardOccupancy() {
+        wards.forEach(ward => {
+            const wardAdmissions = admissions.filter(a => a.wardId === ward.id);
+            ward.patients = wardAdmissions.map(a => ({
+                id: a.patientId,
+                name: patients.find(p => p.id === a.patientId)?.name || 'Unknown',
+                age: patients.find(p => p.id === a.patientId)?.age || 'N/A',
+                gender: patients.find(p => p.id === a.patientId)?.gender || 'N/A',
+                room: a.room,
+                admitDate: a.admitDate,
+                diagnosis: a.diagnosis
+            }));
+            ward.occupied = wardAdmissions.length;
+            ward.available = ward.totalBeds - ward.occupied;
+        });
+    }
+
+    function renderWards() {
+        const grid = document.getElementById('wardGrid');
+        if (!grid) return;
+        
+        grid.innerHTML = wards.map(ward => {
+            const occupancyPercent = (ward.occupied / ward.totalBeds) * 100;
+            const wardClass = ward.id;
+            
+            return `
+                <div class="ward-card ${wardClass}">
+                    <div class="ward-header">
+                        <h2><i class="fas ${ward.icon}"></i> ${ward.name} Ward</h2>
+                        <span class="room-badge">Rooms ${ward.rooms[0]}-${ward.rooms[ward.rooms.length-1]}</span>
+                    </div>
+                    <div class="bed-stats">
+                        <div class="bed-stat total"><div class="number">${ward.totalBeds}</div><div class="label">Total</div></div>
+                        <div class="bed-stat available"><div class="number">${ward.available}</div><div class="label">Available</div></div>
+                        <div class="bed-stat occupied"><div class="number">${ward.occupied}</div><div class="label">Occupied</div></div>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: ${occupancyPercent}%"></div></div>
+                    <h4 style="margin: 1rem 0 0.5rem;"><i class="fas fa-users"></i> Current Patients (${ward.patients?.length || 0})</h4>
+                    <div class="patient-list" id="patient-list-${ward.id}">
+                        ${ward.patients && ward.patients.length > 0 ? ward.patients.map(p => `
+                            <div class="patient-item" onclick="viewWardPatient('${p.id}', '${ward.id}')">
+                                <div class="patient-avatar"><i class="fas ${p.gender === 'Male' ? 'fa-mars' : 'fa-venus'}"></i></div>
+                                <div class="patient-info"><h4>${p.name}</h4><p>Room ${p.room} • Admitted: ${p.admitDate}</p></div>
+                                <div class="room-number">Room ${p.room}</div>
+                            </div>
+                        `).join('') : '<div class="empty-state"><i class="fas fa-bed"></i><p>No patients currently</p></div>'}
+                    </div>
+                    <div class="bed-actions">
+                        <button class="bed-action-btn admit" onclick="showAdmitPatientModal('${ward.id}')" ${ward.available === 0 ? 'disabled' : ''}>
+                            <i class="fas fa-user-plus"></i> Admit
+                        </button>
+                        ${ward.occupied > 0 ? `
+                            <button class="bed-action-btn discharge" onclick="showDischargeFromWard('${ward.id}')">
+                                <i class="fas fa-user-check"></i> Discharge
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function updateStats() {
+        const totalBeds = wards.reduce((sum, w) => sum + w.totalBeds, 0);
+        const availableBeds = wards.reduce((sum, w) => sum + w.available, 0);
+        const occupiedBeds = wards.reduce((sum, w) => sum + w.occupied, 0);
+        const occupancyRate = totalBeds > 0 ? Math.round((occupiedBeds / totalBeds) * 100) : 0;
+        
+        document.getElementById('totalBeds').textContent = totalBeds;
+        document.getElementById('availableBeds').textContent = availableBeds;
+        document.getElementById('occupiedBeds').textContent = occupiedBeds;
+        document.getElementById('occupancyRate').textContent = occupancyRate + '%';
+    }
+
+    function loadPatientSelect() {
+        const select = document.getElementById('admitPatientId');
+        if (!select) return;
+        
+        const admittedPatientIds = admissions.map(a => a.patientId);
+        const availablePatients = patients.filter(p => !admittedPatientIds.includes(p.id));
+        
+        select.innerHTML = '<option value="">-- Choose a patient --</option>' +
+            availablePatients.map(p => `<option value="${p.id}">${p.name || p.firstName + ' ' + p.lastName}</option>`).join('');
+    }
+
+    window.updateAvailableRooms = function() {
+        const wardId = document.getElementById('admitWard').value;
+        const roomSelect = document.getElementById('admitRoom');
+        
+        if (!wardId) {
+            roomSelect.innerHTML = '<option value="">-- Choose room --</option>';
+            return;
+        }
+        
+        const ward = wards.find(w => w.id === wardId);
+        if (!ward) return;
+        
+        const occupiedRooms = admissions.filter(a => a.wardId === wardId).map(a => a.room);
+        const availableRooms = ward.rooms.filter(room => !occupiedRooms.includes(room));
+        
+        roomSelect.innerHTML = '<option value="">-- Choose room --</option>' +
+            availableRooms.map(room => `<option value="${room}">Room ${room}</option>`).join('');
+    };
+
+    window.showAdmitPatientModal = function(preSelectedWard = null) {
+        loadPatientSelect();
+        if (preSelectedWard) {
+            document.getElementById('admitWard').value = preSelectedWard;
+            updateAvailableRooms();
+        }
+        document.getElementById('admitDate').value = new Date().toISOString().split('T')[0];
+        document.getElementById('admitModal').classList.add('active');
+    };
+
+    window.closeAdmitModal = function() {
+        document.getElementById('admitModal').classList.remove('active');
+        document.getElementById('admitForm').reset();
+    };
+
+    window.admitPatient = async function(event) {
+        event.preventDefault();
+        
+        const patientId = document.getElementById('admitPatientId').value;
+        const wardId = document.getElementById('admitWard').value;
+        const room = document.getElementById('admitRoom').value;
+        const admitDate = document.getElementById('admitDate').value || new Date().toISOString().split('T')[0];
+        const diagnosis = document.getElementById('admitDiagnosis').value;
+        
+        const patient = patients.find(p => p.id === patientId);
+        const ward = wards.find(w => w.id === wardId);
+        
+        if (!patient || !ward) return;
+        
+        const admission = {
+            patientId: patientId,
+            patientName: patient.name || patient.firstName + ' ' + patient.lastName,
+            wardId: wardId,
+            wardName: ward.name,
+            room: room,
+            admitDate: admitDate,
+            diagnosis: diagnosis || 'Not specified',
+            status: 'active',
+            createdAt: new Date().toISOString()
+        };
+        
+        await addDoc(collection(db, "admissions"), admission);
+        admissions.push(admission);
+        
+        closeAdmitModal();
+        await loadData();
+        showToast(`✅ ${patient.name} admitted to ${ward.name} Ward, Room ${room}`);
+    };
+
+    window.showDischargeFromWard = function(wardId) {
+        const ward = wards.find(w => w.id === wardId);
+        if (!ward || !ward.patients || ward.patients.length === 0) return;
+        
+        let patientList = 'Select patient to discharge:\n';
+        ward.patients.forEach((p, index) => {
+            patientList += `${index + 1}. ${p.name} - Room ${p.room}\n`;
+        });
+        
+        const choice = prompt(patientList + '\nEnter patient number:');
+        if (!choice) return;
+        
+        const index = parseInt(choice) - 1;
+        if (index >= 0 && index < ward.patients.length) {
+            const patient = ward.patients[index];
+            prepareDischargePatient(patient, ward);
+        }
+    };
+
+    function prepareDischargePatient(patient, ward) {
+        document.getElementById('dischargePatientId').value = patient.id;
+        document.getElementById('dischargeWardId').value = ward.id;
+        document.getElementById('dischargeRoom').value = patient.room;
+        document.getElementById('dischargeDate').value = new Date().toISOString().split('T')[0];
+        
+        document.getElementById('dischargeDetails').innerHTML = `
+            <div style="background: #f8f9fa; padding: 1rem; border-radius: 15px; margin-bottom: 1rem;">
+                <h4 style="margin-bottom: 0.5rem;">Patient: ${patient.name}</h4>
+                <p>Ward: ${ward.name}</p>
+                <p>Room: ${patient.room}</p>
+                <p>Admitted: ${patient.admitDate}</p>
+            </div>
+        `;
+        
+        document.getElementById('dischargeModal').classList.add('active');
+    }
+
+    window.dischargePatient = async function(event) {
+        event.preventDefault();
+        
+        const patientId = document.getElementById('dischargePatientId').value;
+        const wardId = document.getElementById('dischargeWardId').value;
+        const room = document.getElementById('dischargeRoom').value;
+        const dischargeDate = document.getElementById('dischargeDate').value;
+        const notes = document.getElementById('dischargeNotes').value;
+        
+        const admission = admissions.find(a => a.patientId === patientId && a.wardId === wardId && a.room === room && a.status === 'active');
+        
+        if (admission) {
+            const admissionRef = doc(db, "admissions", admission.id);
+            await updateDoc(admissionRef, {
+                status: 'discharged',
+                dischargeDate: dischargeDate,
+                dischargeNotes: notes,
+                updatedAt: new Date().toISOString()
+            });
+            
+            admissions = admissions.filter(a => a.id !== admission.id);
+        }
+        
+        closeDischargeModal();
+        await loadData();
+        showToast('✅ Patient discharged successfully');
+    };
+
+    window.closeDischargeModal = function() {
+        document.getElementById('dischargeModal').classList.remove('active');
+        document.getElementById('dischargeForm').reset();
+    };
+
+    window.viewWardPatient = async function(patientId, wardId) {
+        const ward = wards.find(w => w.id === wardId);
+        const patient = ward?.patients?.find(p => p.id === patientId);
+        const fullPatient = patients.find(p => p.id === patientId);
+        const admission = admissions.find(a => a.patientId === patientId && a.wardId === wardId);
+        
+        if (!patient) return;
+        currentPatient = { patient, ward, admission };
+        
+        document.getElementById('wardPatientDetails').innerHTML = `
+            <div class="detail-section">
+                <h3><i class="fas fa-user-circle"></i> Patient Information</h3>
+                <div class="detail-grid">
+                    <div class="detail-item"><span class="detail-label">Full Name</span><span class="detail-value">${patient.name}</span></div>
+                    <div class="detail-item"><span class="detail-label">Age</span><span class="detail-value">${patient.age} years</span></div>
+                    <div class="detail-item"><span class="detail-label">Gender</span><span class="detail-value">${patient.gender === 'Male' ? 'Male' : 'Female'}</span></div>
+                    <div class="detail-item"><span class="detail-label">Contact</span><span class="detail-value">${fullPatient?.phone || 'N/A'}</span></div>
+                </div>
+            </div>
+            <div class="detail-section">
+                <h3><i class="fas fa-procedures"></i> Admission Details</h3>
+                <div class="detail-grid">
+                    <div class="detail-item"><span class="detail-label">Ward</span><span class="detail-value">${ward.name}</span></div>
+                    <div class="detail-item"><span class="detail-label">Room</span><span class="detail-value">${patient.room}</span></div>
+                    <div class="detail-item"><span class="detail-label">Admit Date</span><span class="detail-value">${patient.admitDate}</span></div>
+                    <div class="detail-item"><span class="detail-label">Diagnosis</span><span class="detail-value">${patient.diagnosis || 'Not specified'}</span></div>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('viewPatientModal').classList.add('active');
+    };
+
+    window.closeViewPatientModal = function() {
+        document.getElementById('viewPatientModal').classList.remove('active');
+        currentPatient = null;
+    };
+
+    document.getElementById('dischargeFromViewBtn').onclick = function() {
+        if (currentPatient) {
+            closeViewPatientModal();
+            prepareDischargePatient(currentPatient.patient, currentPatient.ward);
+        }
+    };
+
+    window.searchWardPatients = function() {
+        const searchTerm = document.getElementById('wardSearch')?.value.toLowerCase() || '';
+        
+        wards.forEach(ward => {
+            const patientList = document.getElementById(`patient-list-${ward.id}`);
+            if (patientList && ward.patients) {
+                const filteredPatients = ward.patients.filter(p => p.name.toLowerCase().includes(searchTerm));
+                if (searchTerm.length < 2) {
+                    renderWards();
+                } else if (filteredPatients.length > 0) {
+                    patientList.innerHTML = filteredPatients.map(p => `
+                        <div class="patient-item" onclick="viewWardPatient('${p.id}', '${ward.id}')">
+                            <div class="patient-avatar"><i class="fas ${p.gender === 'Male' ? 'fa-mars' : 'fa-venus'}"></i></div>
+                            <div class="patient-info"><h4>${p.name}</h4><p>Room ${p.room}</p></div>
+                            <div class="room-number">Room ${p.room}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    patientList.innerHTML = '<div class="empty-state">No matching patients</div>';
+                }
+            }
+        });
+    };
+
+    window.toggleProfileMenu = function() {
+        document.getElementById('profileMenu').classList.toggle('show');
+    };
+
+    window.logoutUser = async function() {
+        if (confirm('Are you sure you want to logout?')) {
+            await signOut(auth);
+            sessionStorage.removeItem('togikan_currentUser');
+            window.location.href = 'index.html';
+        }
+    };
+
+    function updateUserProfile(user) {
+        document.getElementById('profileName').textContent = user.displayName || user.email.split('@')[0];
+        document.getElementById('profileEmail').textContent = user.email;
+    }
+
+    onAuthStateChanged(auth, (user) => {
+        if (!user) window.location.href = 'index.html';
+        else { updateUserProfile(user); loadData(); }
+    });
+
+    document.addEventListener('click', (e) => {
+        const menu = document.getElementById('profileMenu');
+        if (menu && !e.target.closest('.profile-icon') && !e.target.closest('#profileMenu')) menu.classList.remove('show');
+    });
+    
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeAdmitModal();
+            closeDischargeModal();
+            closeViewPatientModal();
+        }
+    });
+    
+    window.updateAvailableRooms = updateAvailableRooms;
+    window.showAdmitPatientModal = showAdmitPatientModal;
+    window.closeAdmitModal = closeAdmitModal;
+    window.admitPatient = admitPatient;
+    window.showDischargeFromWard = showDischargeFromWard;
+    window.dischargePatient = dischargePatient;
+    window.closeDischargeModal = closeDischargeModal;
+    window.viewWardPatient = viewWardPatient;
+    window.closeViewPatientModal = closeViewPatientModal;
+    window.searchWardPatients = searchWardPatients;
+    window.toggleProfileMenu = toggleProfileMenu;
+    window.logoutUser = logoutUser;
+    window.navigateTo = navigateTo;
+</script>
+</body>
+</html>
